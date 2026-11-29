@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PORT = 8787
+PORT = int(os.environ.get("PORT", 8787))
 CACHE = os.path.join(HERE, "cache")
 DL = os.path.join(CACHE, "dl")
 CFG = os.path.join(HERE, "config.json")
