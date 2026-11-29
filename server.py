@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PORT = int(os.environ.get("PORT", 8787))
+PORT = int(os.environ.get("PORT", 3000))
 CACHE = os.path.join(HERE, "cache")
 DL = os.path.join(CACHE, "dl")
 CFG = os.path.join(HERE, "config.json")
@@ -666,7 +666,7 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     host = "0.0.0.0"
-    PORT = int(os.environ.get("PORT", 8787))
+    PORT = int(os.environ.get("PORT", 3000))
     print(f"Skytify jalan. Buka http://localhost:{PORT} di Chrome. (Ctrl+C untuk berhenti)")
     threading.Thread(target=lambda: (get_ytm(), home()), daemon=True).start()  # panaskan cache beranda
     print("YouTube Music:", "aktif" if get_ytm() else "BELUM (jalankan: python -m pip install ytmusicapi)", "| MP3:", "ya" if FFMPEG else "tidak (butuh ffmpeg)")
